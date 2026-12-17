@@ -1,15 +1,11 @@
-<h1 align="center">GitHub QA loop with Wopee.io</h1>
+# GitHub QA loop with Wopee.io
 
-<p align="center">
-  <b>Ask your coding agent to test a GitHub issue. It comes back with a verdict on the issue.</b><br>
-  Wopee.io tests every acceptance criterion in a real browser, then the result goes onto the same issue:<br>
-  a comment, labels, a Project status and a bug sub-issue with the screenshot for every criterion that failed.
-</p>
+**Ask your coding agent to test a GitHub issue. It comes back with a verdict on the issue.**
+Wopee.io tests every acceptance criterion in a real browser, then the result goes onto the same issue:
+a comment, labels, a Project status and a bug sub-issue with the screenshot for every criterion that failed.
 
-<p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-blue.svg" alt="MIT licence"></a>
-  <a href="https://www.npmjs.com/package/wopee-mcp"><img src="https://img.shields.io/npm/v/wopee-mcp?label=wopee-mcp" alt="wopee-mcp on npm"></a>
-</p>
+[![MIT licence](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+[![wopee-mcp on npm](https://img.shields.io/npm/v/wopee-mcp?label=wopee-mcp)](https://www.npmjs.com/package/wopee-mcp)
 
 ## One sentence in, a tested issue out
 
