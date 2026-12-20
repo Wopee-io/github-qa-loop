@@ -5,12 +5,12 @@ description: Test a GitHub issue with Wopee.io and put the verdict back on the i
 
 # GitHub QA loop
 
-Takes one GitHub issue with acceptance criteria to a verdict on the same issue: a results comment, labels, a Project status and a bug sub-issue with the screenshot for every criterion that failed. A person still decides what happens next.
+Takes one GitHub issue with acceptance criteria to a verdict on the same issue: a results comment, labels, a Project status and a bug sub-issue with the run link for every criterion that failed. A person still decides what happens next.
 
 Needs two MCP servers:
 
-- **GitHub MCP server** (`https://api.githubcopilot.com/mcp/`, token in the `Authorization` header): reads the issue, writes the comment, labels and sub-issues. The Project status needs the `projects` toolset: send the header `X-MCP-Toolsets: default,projects`.
-- **Wopee.io MCP server** (`wopee-mcp` 1.46.1 or newer, with write access): creates the tests, runs them in a real browser and files the bug with the run's evidence. The Wopee.io project must be linked to the repository of the issue.
+- **GitHub MCP server** (`https://api.githubcopilot.com/mcp/`, token in the `Authorization` header): reads the issue, writes the comment and labels, files the bugs and links them as sub-issues. The Project status needs the `projects` toolset: send the header `X-MCP-Toolsets: default,projects`.
+- **Wopee.io MCP server** (`wopee-mcp` 1.46.1 or newer, with write access): creates the tests, runs them in a real browser and returns the verdicts with the run links. It does not write to GitHub.
 
 Tool names are as of 17 Dec 2026 (github-mcp-server v2.4.1). GitHub changes them: use the names your own tool list shows.
 
@@ -23,7 +23,7 @@ Tool names are as of 17 Dec 2026 (github-mcp-server v2.4.1). GitHub changes them
 5. **Comment.** `issue_read` with `method: get_comments` and look for a comment that contains the marker line `<!-- wopee-results issue=<number> -->`. If there is none, `add_issue_comment`. If there is one, `update_issue_comment` with its `comment_id`: GitHub keeps the edit history. The comment starts with the marker, then one line with the count ("1 of 4 acceptance criteria passed"), where it was tested, then a table with the criterion, the verdict and one sentence on what the agent saw, then the run links (`runUrl`). Do not paste a `screenshotUrl`: it stops working after an hour.
 6. **Labels.** `issue_read` with `method: get_labels`, then `issue_write` with `method: update` and the full list: every existing label, plus `wopee-passed` (all passed) or `wopee-failed` (anything else), without the other of the two. `issue_write` replaces the whole list.
 7. **Project status.** `projects_write` with `method: update_project_item`, the project's `owner` and `project_number`, the issue (`item_owner`, `item_repo`, `issue_number`) and `updated_field: {"name": "Status", "value": "QA passed"}` or `"QA failed"`. If the issue is not on a Project or the option does not exist, leave the status as it is and say so in the comment.
-8. **Bugs.** For every test case that did not pass, `wopee_create_github_issue` with a title, a short body, the label `bug` and the run's `executedTestCaseUuid`: Wopee.io adds the failing step, expected versus actual, the screenshot and the Commander link. The answer gives the bug's number, not its id. Read the bug with `issue_read` (`method: get`) to get its `id`, then `sub_issue_write` with `method: add`, the parent's `issue_number` and `sub_issue_id` set to that `id`. Before step 8, look at the sub-issues of the parent (`issue_read`, `method: get_sub_issues`): a bug that is already there for the same test case is not filed again.
+8. **Bugs.** For every test case that did not pass, `issue_write` with `method: create`, the label `bug`, a title that starts with the test case name (`GH-<number> AC<n>: <title>`) and a body with the repro steps, the failed criterion (quoted), expected versus actual, the run link (`runUrl`) and the screenshot reference: the failing step it shows (`failingStep`, `screenshotCaption`). Do not paste a `screenshotUrl`: it stops working after an hour, and the screenshot stays in the run. The response gives the new issue's `id` and its URL (the number is the last part of the URL). Then `sub_issue_write` with `method: add`, the parent's `issue_number` and `sub_issue_id` set to that `id`, not the number. Before step 8, look at the sub-issues of the parent (`issue_read`, `method: get_sub_issues`): a bug that is already there for the same test case is not filed again.
 
 ## Rules
 

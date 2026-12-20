@@ -2,7 +2,7 @@
 
 **Ask your coding agent to test a GitHub issue. It comes back with a verdict on the issue.**
 Wopee.io tests every acceptance criterion in a real browser, then the result goes onto the same issue:
-a comment, labels, a Project status and a bug sub-issue with the screenshot for every criterion that failed.
+a comment, labels, a Project status and a bug sub-issue with the run link for every criterion that failed.
 
 [![MIT licence](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 [![wopee-mcp on npm](https://img.shields.io/npm/v/wopee-mcp?label=wopee-mcp)](https://www.npmjs.com/package/wopee-mcp)
@@ -32,13 +32,13 @@ flowchart LR
 | [`skills/github-qa-loop/SKILL.md`](skills/github-qa-loop/SKILL.md) | The eight steps the agent follows, in Claude Code skill format. Read it, change it, make it yours. |
 | [`demo/issue.md`](demo/issue.md) | The demo issue the agent reads: a checkout bug in a demo food delivery shop, with four acceptance criteria and a table of promo codes. |
 
-No dependencies. One skill, two MCP servers. GitHub has no API to attach a file to an issue, so the screenshot reaches GitHub through the bug that Wopee.io files for a failed criterion (`wopee_create_github_issue`), not through the results comment.
+No dependencies. One skill, two MCP servers. GitHub's MCP server posts the result and files the bugs; Wopee.io creates and runs the tests. GitHub has no API to attach a file to an issue, so the screenshot stays in the Wopee.io run: the bug names the failing step and links the run.
 
 ## Set up in 3 steps
 
 1. **Connect two MCP servers to your agent.**
    - **GitHub:** `https://api.githubcopilot.com/mcp/` with a fine-grained token for this repository (Issues and Projects, read and write). For the Project status, send the header `X-MCP-Toolsets: default,projects`.
-   - **Wopee.io:** the [Wopee.io MCP server](https://docs.wopee.io/guides/wopee-mcp/) with write access, on a project linked to this repository.
+   - **Wopee.io:** the [Wopee.io MCP server](https://docs.wopee.io/guides/wopee-mcp/) with write access, on a project whose app URL is the app the issues are about. The project does not need a link to the repository.
 2. **Create the Project and the labels.** A GitHub Project (v2) with a single-select field `Status` that has the options "Ready for QA", "QA failed" and "QA passed", and the labels `wopee-passed` and `wopee-failed`.
 3. **Add the skill.** Copy `skills/github-qa-loop` into your project's `.claude/skills/` (or the folder your agent reads skills from).
 
