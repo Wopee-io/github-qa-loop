@@ -1,6 +1,6 @@
 ---
 name: github-qa-loop
-description: Test a GitHub issue with Wopee.io and put the verdict back on the issue. Use when asked to test, verify or QA a GitHub issue (for example "test Wopee-io/github-qa-loop#12", "run QA on this issue", "is this issue ready"), or to post Wopee.io results to GitHub.
+description: Test a GitHub issue with Wopee.io and put the verdict back on the issue. Use when asked to test, verify or QA a GitHub issue (for example "test Wopee-io/github-qa-loop#2", "run QA on this issue", "is this issue ready"), or to post Wopee.io results to GitHub.
 ---
 
 # GitHub QA loop
@@ -31,7 +31,7 @@ Tool names are as of 17 Dec 2026 (github-mcp-server v2.4.1). GitHub changes them
 - A run that ended `INCOMPLETE`, or one a verdict gate flagged, is not a pass. Report it as it is. Do not overrule a flag from your own reading of a screenshot: only the user can, and the comment then names who checked.
 - On a rerun, use the test cases of the issue's user story (step 3). Write them again only when the criteria or the test data changed.
 - If a bug cannot be filed or linked, say so in the comment and keep the run link. Do not drop the verdict.
-- Screenshots can show data of the app under test. In a public repository they are public: use a demo app and synthetic data only.
+- Screenshots stay in the Wopee.io run: nothing on GitHub carries the picture. The comment and the bug are text, and in a public repository that text is public, including the failing step, the screenshot caption and the values the app showed. Use a demo app and synthetic data only.
 - Lockdown mode of the GitHub MCP server hides issues and comments written by people without push access in public repositories. If `issue_read` returns an error or an empty comment list for that reason, tell the user and stop.
 
 ## Settings
@@ -44,7 +44,7 @@ Tool names are as of 17 Dec 2026 (github-mcp-server v2.4.1). GitHub changes them
 Keep them in a git-ignored `.env`. Never print them.
 
 ```text
-> Test Wopee-io/github-qa-loop#12 with Wopee.io and post the result on the issue.
+> Test Wopee-io/github-qa-loop#2 with Wopee.io and post the result on the issue.
 ```
 
 No Wopee.io project yet? Start at [wopee.io](https://wopee.io).
