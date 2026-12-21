@@ -2,7 +2,7 @@
 
 **Ask your coding agent to test a GitHub issue. It comes back with a verdict on the issue.**
 Wopee.io tests every acceptance criterion in a real browser, then the result goes onto the same issue:
-a comment, labels, a Project status and a bug sub-issue with the run link for every criterion that failed.
+a comment, labels, a Project status and, for each defect found, one bug sub-issue that lists the criteria it fails, with the run links.
 
 [![MIT licence](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 [![wopee-mcp on npm](https://img.shields.io/npm/v/wopee-mcp?label=wopee-mcp)](https://www.npmjs.com/package/wopee-mcp)
@@ -10,7 +10,7 @@ a comment, labels, a Project status and a bug sub-issue with the run link for ev
 ## One sentence in, a tested issue out
 
 ```text
-> Test Wopee-io/github-qa-loop#2 with Wopee.io and post the result on the issue.
+> Test Wopee-io/github-qa-loop#7 with Wopee.io and post the result on the issue.
 ```
 
 That is all you type. The agent does the rest:
