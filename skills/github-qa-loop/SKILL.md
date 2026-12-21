@@ -1,6 +1,6 @@
 ---
 name: github-qa-loop
-description: Test a GitHub issue with Wopee.io and put the verdict back on the issue. Use when asked to test, verify or QA a GitHub issue (for example "test Wopee-io/github-qa-loop#7", "run QA on this issue", "is this issue ready"), or to post Wopee.io results to GitHub.
+description: Test a GitHub issue with Wopee.io and put the verdict back on the issue. Use when asked to test, verify or QA a GitHub issue (for example "test Wopee-io/github-qa-loop#11", "run QA on this issue", "is this issue ready"), or to post Wopee.io results to GitHub.
 ---
 
 # GitHub QA loop
@@ -44,7 +44,7 @@ Tool names are as of 17 Dec 2026 (github-mcp-server v2.4.1). GitHub changes them
 Keep them in a git-ignored `.env`. Never print them.
 
 ```text
-> Test Wopee-io/github-qa-loop#7 with Wopee.io and post the result on the issue.
+> Test Wopee-io/github-qa-loop#11 with Wopee.io and post the result on the issue.
 ```
 
 No Wopee.io project yet? Start at [wopee.io](https://wopee.io).

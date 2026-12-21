@@ -10,7 +10,7 @@ a comment, labels, a Project status and, for each defect found, one bug sub-issu
 ## One sentence in, a tested issue out
 
 ```text
-> Test Wopee-io/github-qa-loop#7 with Wopee.io and post the result on the issue.
+> Test Wopee-io/github-qa-loop#11 with Wopee.io and post the result on the issue.
 ```
 
 That is all you type. The agent does the rest:
