@@ -32,7 +32,7 @@ flowchart LR
 | [`skills/github-qa-loop/SKILL.md`](skills/github-qa-loop/SKILL.md) | The eight steps the agent follows, in Claude Code skill format. Read it, change it, make it yours. |
 | [`demo/issue.md`](demo/issue.md) | The demo issue the agent reads: a checkout bug in a demo food delivery shop, with four acceptance criteria and a table of promo codes. |
 
-No dependencies. One skill, two MCP servers. GitHub's MCP server posts the result and files the bugs; Wopee.io creates and runs the tests. GitHub has no API to attach a file to an issue, so the screenshot stays in the Wopee.io run: the bug names the failing step and links the run.
+No dependencies. One skill, two MCP servers. GitHub's MCP server posts the result and files the bugs. The agent writes the tests in Wopee.io, and Wopee.io runs them. GitHub has no API to attach a file to an issue, so the screenshot stays in the Wopee.io run: the bug names the failing step and links the run.
 
 ## Set up in 3 steps
 
@@ -58,7 +58,7 @@ The recipe with every setting, the full prompt and troubleshooting is on [docs.w
 
 ## Status
 
-This is a demo, not a product, and it has not been run end to end yet. The tool names are checked against github-mcp-server v2.4.1 and wopee-mcp 1.47.0 (17 Dec 2026). The pictures and the walkthrough are added after the first recorded rounds, so this page shows none until then.
+This is a demo, not a product. It has been run end to end in Codex, Claude Code and Cursor (21 and 22 Dec 2026). The tool names are checked against github-mcp-server v2.4.1 (22 Dec 2026). The pictures and the walkthrough are added after the first recorded rounds, so this page shows none until then.
 
 ## Licence
 
