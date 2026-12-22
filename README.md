@@ -58,7 +58,7 @@ The recipe with every setting, the full prompt and troubleshooting is on [docs.w
 
 ## Status
 
-This is a demo, not a product. It has been run end to end in Codex, Claude Code and Cursor (21 and 22 Dec 2026). The tool names are checked against github-mcp-server v2.4.1 (22 Dec 2026). The pictures and the walkthrough are added after the first recorded rounds, so this page shows none until then.
+This is a demo, not a product. It has been run end to end in Codex, Claude Code and Cursor (21 and 22 Dec 2026). The tool names are checked against github-mcp-server v2.4.1 and wopee-mcp 1.48.0 (22 Dec 2026). The pictures and the walkthrough are added after the first recorded rounds, so this page shows none until then.
 
 ## Licence
 
