@@ -10,9 +10,9 @@ Takes one GitHub issue with acceptance criteria to a verdict on the same issue: 
 Needs two MCP servers:
 
 - **GitHub MCP server** (`https://api.githubcopilot.com/mcp/`, token in the `Authorization` header): reads the issue, writes the comment and labels, files the bugs and links them as sub-issues. The Project status needs the `projects` toolset: send the header `X-MCP-Toolsets: default,projects`.
-- **Wopee.io MCP server** (`wopee-mcp` 1.46.1 or newer, with write access): creates the tests, runs them in a real browser and returns the verdicts with the run links. It does not write to GitHub.
+- **Wopee.io MCP server** (`wopee-mcp` 1.46.1 or newer, with write access): stores the tests you write, runs them in a real browser and returns the verdicts with the run links. It does not write to GitHub.
 
-Tool names are as of 17 Dec 2026 (github-mcp-server v2.4.1). GitHub changes them: use the names your own tool list shows.
+Tool names are as of 22 Dec 2026 (github-mcp-server v2.4.1). GitHub changes them: use the names your own tool list shows.
 
 ## Steps
 
